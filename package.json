@@ -170,6 +170,6 @@
     "test": "node --test --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/*.test.ts",
     "protocol": "node scripts/protocol.mjs",
     "prepublishOnly": "echo \"\\n\\nThis is a Raycast extension. Use npm run publish to send it to the Raycast Store, not npm publish.\\n\\n\" && exit 1",
-    "publish": "npx @raycast/api@latest publish"
+    "publish": "ray publish"
   }
 }
