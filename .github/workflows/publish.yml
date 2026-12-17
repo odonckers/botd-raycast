@@ -16,12 +16,20 @@ jobs:
     environment: release
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run publish -- --non-interactive
+      # ray publish commits to the raycast/extensions fork as this identity.
+      - run: |
+          git config --global user.name "Owen Donckers"
+          git config --global user.email "11579289+odonckers@users.noreply.github.com"
+      # No --non-interactive: ray refuses it for public Store extensions.
+      # With both tokens set it never prompts.
+      - run: npm run publish
         env:
           RAY_TOKEN: ${{ secrets.RAY_TOKEN }}
           GITHUB_ACCESS_TOKEN: ${{ secrets.RAYCAST_GITHUB_TOKEN }}
