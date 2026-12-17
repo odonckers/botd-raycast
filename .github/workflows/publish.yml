@@ -18,9 +18,9 @@ permissions:
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    uses: odonckers/conventions/.github/workflows/raycast-store.yml@95d57c4ca8fb4f34133dd7c37bb051cd19e22a56
+    uses: odonckers/conventions/.github/workflows/raycast-store.yml@a66469f3e421ec2a55b2f925a1a903f995290a8c
     with:
-      ref: 95d57c4ca8fb4f34133dd7c37bb051cd19e22a56
+      ref: a66469f3e421ec2a55b2f925a1a903f995290a8c
       publish: true
       tested: ${{ inputs.tested }}
     secrets: inherit
