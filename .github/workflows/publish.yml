@@ -1,10 +1,16 @@
 name: Publish
 
 # Opens (or updates) this extension's pull request on raycast/extensions,
-# under the owen_donckers Raycast profile. Run it by hand from main; the
-# release environment holds the tokens and waits for Owen's approval.
+# under the owen_donckers Raycast profile, then fills in its description,
+# screenshots and checklist. Run it by hand from main; the release
+# environment holds the tokens and waits for Owen's approval.
 on:
   workflow_dispatch:
+    inputs:
+      tested:
+        description: I ran npm run build and tested the distribution build in Raycast
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,24 +18,9 @@ permissions:
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: release
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      # ray publish commits to the raycast/extensions fork as this identity.
-      - run: |
-          git config --global user.name "Owen Donckers"
-          git config --global user.email "11579289+odonckers@users.noreply.github.com"
-      # No --non-interactive: ray refuses it for public Store extensions.
-      # With both tokens set it never prompts.
-      - run: npm run publish
-        env:
-          RAY_TOKEN: ${{ secrets.RAY_TOKEN }}
-          GITHUB_ACCESS_TOKEN: ${{ secrets.RAYCAST_GITHUB_TOKEN }}
+    uses: odonckers/conventions/.github/workflows/raycast-store.yml@95d57c4ca8fb4f34133dd7c37bb051cd19e22a56
+    with:
+      ref: 95d57c4ca8fb4f34133dd7c37bb051cd19e22a56
+      publish: true
+      tested: ${{ inputs.tested }}
+    secrets: inherit
