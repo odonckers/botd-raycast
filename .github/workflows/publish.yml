@@ -1,0 +1,27 @@
+name: Publish
+
+# Opens (or updates) this extension's pull request on raycast/extensions,
+# under the owen_donckers Raycast profile. Run it by hand from main; the
+# release environment holds the tokens and waits for Owen's approval.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run publish -- --non-interactive
+        env:
+          RAY_TOKEN: ${{ secrets.RAY_TOKEN }}
+          GITHUB_ACCESS_TOKEN: ${{ secrets.RAYCAST_GITHUB_TOKEN }}

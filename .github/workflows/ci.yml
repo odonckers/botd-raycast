@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run protocol -- --check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+
+  # Runs the client against a real botd server built from the commit whose
+  # schema protocol/ holds, next to botd's own bot CLI.
+  botd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: odonckers/botd
+          path: botd
+          fetch-depth: 0
+      - run: git -C botd checkout "$(cat protocol/SOURCE)"
+      - run: rustup toolchain install
+        working-directory: botd
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: botd
+      - run: cargo build --release --locked -p botd --bins
+        working-directory: botd
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        env:
+          BOTD_BIN: botd/target/release/botd
+          BOT_BIN: botd/target/release/bot
