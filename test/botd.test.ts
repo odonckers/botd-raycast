@@ -3,8 +3,9 @@
 //
 //   BOTD_BIN=/path/to/botd BOT_BIN=/path/to/bot npm test
 //
-// Skipped when BOTD_BIN is unset. The server runs in a temporary home with
-// no provider signed in, so every turn fails fast and costs nothing.
+// Skipped when BOTD_BIN is unset. The server runs in a temporary home, with
+// test/fixtures/bin/claude standing in for Claude Code signed out, so every
+// turn fails fast and costs nothing.
 import assert from "node:assert/strict";
 import { execFile, spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -32,7 +33,7 @@ before(async () => {
   home = mkdtempSync(join(tmpdir(), "botd-raycast-"));
   for (const dir of ["config", "data", "state", "cache", "run"]) mkdirSync(join(home, dir), { mode: 0o700 });
   env = {
-    PATH: process.env.PATH,
+    PATH: `${join(import.meta.dirname, "fixtures", "bin")}:${process.env.PATH}`,
     HOME: home,
     XDG_CONFIG_HOME: join(home, "config"),
     XDG_DATA_HOME: join(home, "data"),
