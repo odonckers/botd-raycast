@@ -27,4 +27,4 @@ A Raycast extension that is a front end for [botd](https://github.com/odonckers/
 
 ## Publishing
 
-The Publish workflow, run by hand from `main`, opens or updates this extension's pull request on raycast/extensions with `ray publish`. It runs in the `release` environment, which holds `RAY_TOKEN` and `GITHUB_ACCESS_TOKEN` and needs the maintainer's approval. `CHANGELOG.md` follows Raycast's format (`## [Title] - {PR_MERGE_DATE}`), which the Store requires. Store screenshots go in `metadata/` at 2000×1250, taken with Raycast's window capture.
+The Publish workflow, run by hand from `main`, opens or updates this extension's pull request on raycast/extensions with `ray publish`. It runs in the `release` environment, which holds `RAY_TOKEN` and `RAYCAST_GITHUB_TOKEN` (passed to `ray publish` as `GITHUB_ACCESS_TOKEN`) and needs the maintainer's approval. `CHANGELOG.md` follows Raycast's format (`## [Title] - {PR_MERGE_DATE}`), which the Store requires. Store screenshots go in `metadata/` at 2000×1250, taken with Raycast's window capture.
