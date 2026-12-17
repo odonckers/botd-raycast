@@ -24,6 +24,13 @@ jobs:
       - run: npm run lint
       - run: npm run build
 
+  # The Raycast Store guidelines a tool can check. Missing screenshots only
+  # warn here; the Publish workflow requires them.
+  store:
+    uses: odonckers/conventions/.github/workflows/raycast-store.yml@a66469f3e421ec2a55b2f925a1a903f995290a8c
+    with:
+      ref: a66469f3e421ec2a55b2f925a1a903f995290a8c
+
   # Runs the client against a real botd server built from the commit whose
   # schema protocol/ holds, next to botd's own bot CLI.
   botd:
