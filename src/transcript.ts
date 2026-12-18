@@ -38,7 +38,7 @@ export function applyRecord(t: Transcript, record: ThreadRecord): Transcript {
       id: t.id,
       project: event.project,
       title: event.title,
-      provider: event.provider,
+      profile: event.profile,
       model: event.model,
       permission_mode: event.permission_mode,
       archived: false,
@@ -76,7 +76,7 @@ export function applyRecord(t: Transcript, record: ThreadRecord): Transcript {
       thread.model = event.model;
       break;
     case "native_thread_bound":
-      thread.native = { provider: event.provider, native: event.native };
+      thread.native = { profile: event.profile, native: event.native };
       break;
     case "turn_queued":
       thread.turns = [
@@ -111,7 +111,7 @@ export function applyRecord(t: Transcript, record: ThreadRecord): Transcript {
       turn(event.turn, (x) => ({
         ...x,
         state: { phase: "starting" },
-        settings: { provider: event.provider, model: event.model, permission_mode: event.permission_mode },
+        settings: { profile: event.profile, model: event.model, permission_mode: event.permission_mode },
       }));
       break;
     case "turn_running":
@@ -123,7 +123,7 @@ export function applyRecord(t: Transcript, record: ThreadRecord): Transcript {
     case "item_recorded":
       thread.items = [
         ...thread.items,
-        { id: event.item, turn: event.turn, content: { provider: event.content }, outcome: event.outcome },
+        { id: event.item, turn: event.turn, content: { harness: event.content }, outcome: event.outcome },
       ];
       if (event.outcome) next.live = without(next.live, event.item);
       break;
@@ -194,8 +194,8 @@ function pending(t: Transcript, turnId: TurnId): string[] {
 export function replyOf(t: Transcript, turnId: TurnId): string {
   const items = t.thread?.items.filter((x) => x.turn === turnId) ?? [];
   const recorded = items.map((x) =>
-    "provider" in x.content && x.content.provider.kind === "assistant_message"
-      ? x.content.provider.text || t.live[x.id]?.text
+    "harness" in x.content && x.content.harness.kind === "assistant_message"
+      ? x.content.harness.text || t.live[x.id]?.text
       : undefined,
   );
   return [...recorded, ...pending(t, turnId)].filter((text): text is string => Boolean(text)).join("\n\n");
@@ -228,7 +228,7 @@ export function toMarkdown(t: Transcript, lastTurns = Infinity): string {
 
 function itemMarkdown(item: Item, live: string | undefined): string {
   if ("user_message" in item.content) return `**You:** ${item.content.user_message.text}`;
-  const c = item.content.provider;
+  const c = item.content.harness;
   switch (c.kind) {
     case "assistant_message":
       return c.text || live || "";

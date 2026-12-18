@@ -90,21 +90,21 @@ export async function createProject(conn: Connection, root: string, title: strin
   return project;
 }
 
-/** Starts a session in a project with the server's default provider, model and permission mode. */
+/** Starts a session in a project with the server's default profile, model and permission mode. */
 export async function startSession(
   conn: Connection,
   input: { project: string; title: string; text: string },
 ): Promise<{ thread: string; turn: string }> {
   if (!input.text.trim()) throw new BotdError("rejected:empty_message", "The message is empty.");
-  const { defaults, providers } = await describeServer(conn);
-  const provider = defaults.provider ?? providers[0]?.instance;
-  if (!provider) throw new BotdError("no_provider", "botd has no provider configured. Run bot config to add one.");
+  const { defaults, profiles } = await describeServer(conn);
+  const profile = defaults.profile ?? profiles[0]?.profile;
+  if (!profile) throw new BotdError("no_profile", "botd has no profile configured. Run bot config to add one.");
   const thread = uuid();
   await threadCommand(conn, thread, {
     type: "create",
     project: input.project,
     title: input.title,
-    provider,
+    profile,
     model: defaults.model,
     permission_mode: defaults.permission_mode,
   });
@@ -188,8 +188,8 @@ function rejectionMessage(type: string): string {
       return "That decision was already answered.";
     case "another_turn_unsettled":
       return "The session is still working on another message.";
-    case "provider_not_configured":
-      return "The session's provider is not configured on this server.";
+    case "profile_not_configured":
+      return "The session's profile is not configured on this server.";
     case "removed":
       return "That project was removed.";
     default:

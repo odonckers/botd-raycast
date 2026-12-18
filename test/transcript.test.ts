@@ -11,7 +11,7 @@ const fold = (events: ThreadEvent[]) =>
   events.reduce<Transcript>((t, e) => applyRecord(t, rec(e)), { id: T, thread: null, version: 0, live: {} });
 
 const model = { model: "default" };
-const created: ThreadEvent = { type: "thread_created", project: "p", title: "Fix tests", provider: "claude", model, permission_mode: "auto" };
+const created: ThreadEvent = { type: "thread_created", project: "p", title: "Fix tests", profile: "claude", model, permission_mode: "auto" };
 const queued: ThreadEvent = { type: "turn_queued", turn: TURN, item: "u1", message: { text: "run the tests" } };
 
 test("a turn folds from queued to settled with its reply", () => {
@@ -19,7 +19,7 @@ test("a turn folds from queued to settled with its reply", () => {
   const t = fold([
     created,
     queued,
-    { type: "turn_starting", turn: TURN, provider: "claude", model, permission_mode: "auto" },
+    { type: "turn_starting", turn: TURN, profile: "claude", model, permission_mode: "auto" },
     { type: "turn_running", turn: TURN },
     { type: "item_recorded", turn: TURN, item: "c1", content: { kind: "command", command: "npm test" }, outcome: { status: "completed", result: { kind: "command", output: "ok", exit_code: 0 } } },
     { type: "item_recorded", turn: TURN, item: "a1", content: { kind: "assistant_message", text: "All 12 tests pass." }, outcome: { status: "completed" } },
@@ -75,10 +75,10 @@ test("a failed turn says why", () => {
   const t = fold([
     created,
     queued,
-    { type: "turn_finishing", turn: TURN, outcome: { kind: "failed", message: "the provider instance is not signed in" } },
+    { type: "turn_finishing", turn: TURN, outcome: { kind: "failed", message: "the profile is not signed in" } },
     { type: "turn_settled", turn: TURN, checkpoint: { kind: "not_captured" } },
   ]);
-  assert.match(toMarkdown(t), /_Failed: the provider instance is not signed in_$/);
+  assert.match(toMarkdown(t), /_Failed: the profile is not signed in_$/);
 });
 
 test("text that streams before its item is recorded still shows, under its turn", () => {
