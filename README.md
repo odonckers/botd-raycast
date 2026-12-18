@@ -2,7 +2,7 @@
 
 Talk to your [botd](https://botd.sh) sessions from Raycast, start new ones, and answer the approvals they are waiting on. Raycast AI can do the same: `@botd what are my sessions doing?`
 
-This extension is one more front end on the daemon, next to botd's own `bot` TUI and CLI. It speaks botd's [wire protocol](https://github.com/odonckers/botd/blob/main/docs/protocol/index.md) over the local socket, so everything you do here shows up live in every other front end, and the other way round.
+This extension is one more front end on the daemon, next to botd's own `bot` TUI and CLI. It speaks botd's [wire protocol](https://github.com/odonckers/botd/blob/main/docs/specs/wire/index.md) over the local socket, so everything you do here shows up live in every other front end, and the other way round.
 
 ## Setup
 
