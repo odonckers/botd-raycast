@@ -1,5 +1,5 @@
 #!/bin/sh
-# A stand-in for the Claude Code CLI, so botd finds a provider that is
+# A stand-in for the Claude Code CLI, so botd finds a harness that is
 # installed but signed out. Every turn then fails fast and costs nothing.
 case "$1" in
   --version) echo "2.1.200 (Claude Code)" ;;

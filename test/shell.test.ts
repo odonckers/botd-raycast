@@ -4,7 +4,7 @@ import type { ShellSnapshot, ThreadSummary } from "../src/protocol/types.ts";
 import { applyShellChanges, findProject, findSession } from "../src/shell.ts";
 
 const thread = (id: string, title: string): ThreadSummary => ({
-  id, title, project: "p1", provider: "claude", model: { model: "default" }, permission_mode: "auto",
+  id, title, project: "p1", profile: "claude", model: { model: "default" }, permission_mode: "auto", origin: "session", tools: [],
   status: "idle", archived: false, turns: 0, queued_turns: 0, open_decisions: 0, created_at: 0, last_activity_at: 0,
 });
 const shell: ShellSnapshot = {
