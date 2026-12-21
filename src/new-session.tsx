@@ -1,7 +1,6 @@
 import { Action, ActionPanel, Form, Icon, useNavigation } from "@raycast/api";
-import { basename } from "node:path";
 import { useState } from "react";
-import { createProject, readShell, startSession } from "./botd.ts";
+import { openFolderProject, readShell, startSession } from "./botd.ts";
 import { useShell } from "./live.ts";
 import type { ThreadSummary } from "./protocol/types.ts";
 import { ErrorView, SessionView, run } from "./views.tsx";
@@ -27,7 +26,7 @@ export default function NewSession() {
         if (id === NEW) {
           const root = values.folder[0];
           if (!root) throw new Error("Pick a folder for the new project.");
-          id = projects.find((p) => p.root === root)?.id ?? (await createProject(c, root, basename(root)));
+          id = await openFolderProject(c, root);
         }
         const title = values.title.trim() || values.text.trim().split("\n")[0].slice(0, 60);
         const { thread } = await startSession(c, { project: id, title, text: values.text });
