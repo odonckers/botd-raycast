@@ -1,3 +1,5 @@
+import { basename } from "node:path";
+import { resolveProjectFolder } from "./project-folder.ts";
 import { uuidv7 as uuid } from "./protocol/ids.ts";
 import { BotdError, Connection, type SubscriptionFrame } from "./protocol/connection.ts";
 import type {
@@ -88,6 +90,12 @@ export async function createProject(conn: Connection, root: string, title: strin
   const project = uuid();
   await projectCommand(conn, project, { type: "create", root, title });
   return project;
+}
+
+/** Open a project selected by folder, reusing it under its real or alias path. */
+export async function openFolderProject(conn: Connection, folder: string): Promise<string> {
+  const { root, existing } = await resolveProjectFolder((await readShell(conn)).projects, folder);
+  return existing?.id ?? createProject(conn, root, basename(root) || root);
 }
 
 /** Starts a session in a project with the server's default profile, model and permission mode. */
