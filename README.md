@@ -1,6 +1,10 @@
-# botd for Raycast
+# raybot
 
 Open a [botd session](https://botd.sh/commands#botd-sessions), follow replies and answer pending approvals in Raycast. The extension connects to the local daemon through its [wire protocol](https://botd.sh/specs/wire) over a Unix socket.
+
+The repository is [raybot](https://github.com/odonckers/raybot). Raycast
+still identifies the extension as `botd`, so existing shortcuts keep working.
+See the [client guide](https://botd.sh/clients/#raybot).
 
 ## Setup
 
